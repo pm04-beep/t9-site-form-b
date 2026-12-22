@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T9 GAMES ｜ 聯名開站需求確認表 </title>
+<title>T9 GAMES ｜ 白牌開站需求確認表</title>
 <meta name="claude:search" content="T9 GAMES 系統開站需求確認表 B版本，一頁式的表單，讓對接人員填寫站點名稱、LOGO與吉祥物樣式、域名、客服連結、背景音樂與IP白名單，並可一鍵複製全部內容貼到對接群組。">
 <style>
   * { box-sizing: border-box; }
@@ -305,15 +305,6 @@
     </div>
 
     <div class="card">
-      <h2>07 IP白名單<span class="req">*</span></h2>
-      <div class="note">此 IP 用於登入三方遊戲後台，需為固定 IP，至少填入一組。最多可填寫 3 組，第 1 組為必填。</div>
-      <div id="ipList"><input type="text" class="ip-input" inputmode="decimal" placeholder="例如：203.0.113.10" style="width:100%;margin:6px 0"><input type="text" class="ip-input" inputmode="decimal" placeholder="第 2 組（選填）" style="width:100%;margin:6px 0"><input type="text" class="ip-input" inputmode="decimal" placeholder="第 3 組（選填）" style="width:100%;margin:6px 0"></div>
-      <button type="button" class="ghost" id="ipAdd" style="width:100%;margin:6px 0">+ 新增一組 IP</button>
-      
-      <div class="err" data-for="ip"></div>
-    </div>
-
-    <div class="card">
       <h2>完成後請這樣做</h2>
       <div class="note">1. 確認以上必填項目都已填寫。<br>2. 點選下方「複製全部內容」。<br>3. 貼到對接群組。</div>
     </div>
@@ -428,8 +419,6 @@
       if (!c[1]) { setErr(c[0], c[2]); ok = false; }
     });
     if (!val("line") && !val("tg") && !val("otherSupport")) { setErr("line", "請至少填寫一組客服連結（LINE、TG 或其他）"); ok = false; }
-    var ipErr = validateIps();
-    if (ipErr) { setErr("ip", ipErr); ok = false; }
     return ok;
   }
 
@@ -504,9 +493,7 @@
       "",
       "■ 06 背景音樂",
       "  " + v(radio("music")),
-      "",
-      "■ 07 IP 白名單"
-    ].concat(getIps().map(function (ip, i) { return "  " + (i + 1) + ". " + ip; }));
+    ];
     return lines.join("\n");
   }
 
@@ -556,7 +543,6 @@
 
   document.getElementById("reset").addEventListener("click", function () {
     HTMLFormElement.prototype.reset.call(form);
-    resetIps();
     form.querySelectorAll("input[type=text]").forEach(function (i) { i.value = ""; });
     try { localStorage.removeItem(KEY); } catch (e) {}
     toggleLogoRef();
@@ -589,8 +575,6 @@
   tut.addEventListener("click", function (e) { if (e.target === tut) closeTut(); });
   document.getElementById("tutOpen").insertAdjacentElement("afterend", tut);
 
-  resetIps();
-  document.getElementById("ipAdd").addEventListener("click", function () { addIpRow(""); });
   document.querySelectorAll(".tip").forEach(function (b) {
     b.addEventListener("click", function () {
       document.getElementById(b.getAttribute("data-tip")).classList.toggle("hidden");
